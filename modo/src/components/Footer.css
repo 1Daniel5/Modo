@@ -1,0 +1,140 @@
+/* Footer Section */
+
+.footer {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  padding: 60px 40px;
+  border-top: 1px solid #333333;
+}
+
+/* Marquee banner */
+.footer-marquee {
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.marquee-content {
+  display: flex;
+  animation: scroll 20s linear infinite;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #888888;
+  letter-spacing: 2px;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Main footer content grid */
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* Brand section */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand-name {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.footer-brand-description {
+  font-size: 14px;
+  color: #cccccc;
+  line-height: 1.6;
+}
+
+/* Links section */
+.footer-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-info-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer-info p {
+  font-size: 14px;
+  color: #cccccc;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+/* Contact section */
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-contact-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer-contact p {
+  font-size: 14px;
+  color: #cccccc;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.footer-contact a {
+  color: #cccccc;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+  color: #ffffff;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  border-top: 1px solid #333333;
+  padding-top: 30px;
+  text-align: center;
+}
+
+.footer-copyright {
+  font-size: 13px;
+  color: #888888;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 40px 20px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .marquee-content {
+    font-size: 12px;
+  }
+}

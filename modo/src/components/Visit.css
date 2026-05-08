@@ -1,0 +1,256 @@
+/* ============================================================
+   Visit.css - STYLES FOR VISIT SECTION
+   ============================================================ */
+
+.visit {
+  padding: 10rem 3rem;
+  background: var(--color-charcoal);
+}
+
+.visit-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.visit .section-headline {
+  margin-bottom: 2rem;
+}
+
+.visit-description {
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: var(--color-grey);
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  line-height: 1.7;
+}
+
+/* Info cards grid - 4 columns */
+.info-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 5rem;
+}
+
+.info-card {
+  background: rgba(5, 5, 5, 0.5);
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Icon container */
+.info-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1.5rem;
+  position: relative;
+}
+
+.info-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-light);
+  margin-bottom: 1rem;
+}
+
+.info-content {
+  font-size: 0.875rem;
+  color: var(--color-grey);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   CSS-ONLY ICONS
+   These are built with divs and CSS shapes instead of SVGs
+   ============================================================ */
+
+/* ---------- LOCATION PIN ---------- */
+.icon-location {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* The round head of the pin */
+.pin-head {
+  width: 16px;
+  height: 16px;
+  background: var(--color-light);
+  border-radius: 50%;  /* Makes it a circle */
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* The pointed body of the pin */
+.pin-body {
+  width: 24px;
+  height: 24px;
+  background: var(--color-light);
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  /* rotate(45deg) turns the square into a diamond */
+  /* border-radius creates the pointed shape */
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 0 50% 50% 50%;
+}
+
+/* ---------- CLOCK ---------- */
+.icon-clock {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.clock-face {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--color-light);
+  border-radius: 50%;  /* Circle */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Clock hands */
+.clock-hand {
+  position: absolute;
+  background: var(--color-light);
+  transform-origin: bottom center;  /* Rotate from the bottom */
+  left: 50%;
+  bottom: 50%;
+}
+
+/* Hour hand - shorter, pointing up */
+.clock-hand.hour {
+  width: 2px;
+  height: 8px;
+  transform: translateX(-50%) rotate(0deg);
+}
+
+/* Minute hand - longer, pointing right */
+.clock-hand.minute {
+  width: 2px;
+  height: 12px;
+  transform: translateX(-50%) rotate(90deg);
+}
+
+/* ---------- CALENDAR ---------- */
+.icon-calendar {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Top bar of calendar */
+.calendar-top {
+  width: 32px;
+  height: 8px;
+  background: var(--color-light);
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px 4px 0 0;
+}
+
+/* The two rings/hooks on top of calendar */
+.calendar-top::before,
+.calendar-top::after {
+  content: '';
+  width: 4px;
+  height: 10px;
+  background: var(--color-light);
+  position: absolute;
+  top: -6px;
+  border-radius: 2px;
+}
+
+.calendar-top::before {
+  left: 6px;
+}
+
+.calendar-top::after {
+  right: 6px;
+}
+
+/* Main body of calendar */
+.calendar-body {
+  width: 32px;
+  height: 22px;
+  border: 2px solid var(--color-light);
+  border-top: none;  /* Top is covered by calendar-top */
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 0 0 4px 4px;
+}
+
+/* ---------- TICKET ---------- */
+.icon-ticket {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Main ticket body */
+.ticket-body {
+  width: 36px;
+  height: 20px;
+  border: 2px solid var(--color-light);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 4px;
+}
+
+/* The notches (circles) on sides */
+.ticket-notch {
+  width: 8px;
+  height: 8px;
+  background: var(--color-charcoal);  /* Same as section background */
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 2px solid var(--color-light);
+}
+
+.ticket-notch.left {
+  left: 2px;
+}
+
+.ticket-notch.right {
+  right: 2px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .info-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .visit {
+    padding: 6rem 1.5rem;
+  }
+
+  .info-cards {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,98 @@
+/* ============================================================
+   Navigation.css - STYLES FOR THE NAVIGATION BAR
+   ============================================================ */
+
+/* The nav bar is fixed at the top - it stays there when you scroll */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;  /* High z-index so it stays ON TOP of everything */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* Push items to edges */
+  padding: 1.5rem 3rem;
+  /* Gradient that fades from dark to transparent */
+  background: linear-gradient(to bottom, rgba(5, 5, 5, 0.9), transparent);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* When user scrolls down, add this class via JavaScript */
+.nav-scrolled {
+  background: rgba(5, 5, 5, 0.95);  /* More opaque background */
+  backdrop-filter: blur(10px);      /* Blur effect behind the nav */
+  padding: 1rem 3rem;               /* Slightly smaller padding */
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);  /* Subtle shadow */
+}
+
+/* Brand logo container */
+.nav-brand {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.nav-brand-left {
+  color: var(--color-light);
+}
+
+.nav-brand-right {
+  color: var(--color-grey);
+}
+
+/* Navigation links list */
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;  /* Remove bullet points */
+}
+
+/* Individual nav link */
+.nav-link {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-grey);
+  transition: color 0.3s;
+  position: relative;
+}
+
+/* Underline animation on hover */
+.nav-link::after {
+  content: '';  /* Required for pseudo-elements */
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;     /* Start with no width (invisible) */
+  height: 1px;
+  background: var(--color-light);
+  transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-link:hover {
+  color: var(--color-light);
+}
+
+/* On hover, the underline grows to full width */
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+/* On tablets and smaller screens */
+@media (max-width: 1024px) {
+  .nav {
+    padding: 1rem 2rem;
+  }
+}
+
+/* On mobile phones */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;  /* Hide nav links on mobile */
+  }
+}

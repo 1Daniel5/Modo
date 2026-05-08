@@ -1,0 +1,173 @@
+/* ============================================================
+   index.css - GLOBAL STYLES FOR THE ENTIRE APP
+   ============================================================
+   This is like the "foundation" CSS that applies everywhere.
+   Think of it as setting up the ground rules before building.
+   ============================================================ */
+
+/* ---------- CSS CUSTOM PROPERTIES (Variables) ---------- */
+/* CSS Variables let you define a value once and reuse it everywhere.
+   If you want to change the main color, you only change it here!
+   They start with -- and are accessed with var(--name) */
+:root {
+  /* Color palette - these are the colors used throughout the site */
+  --color-black: #050505;        /* Almost black - main background */
+  --color-charcoal: #1a1a1a;     /* Dark gray - section backgrounds */
+  --color-grey: #8c8c91;         /* Medium gray - secondary text */
+  --color-light: #f0f0f0;        /* Light gray - primary text */
+  --color-white: #ffffff;        /* Pure white - highlights */
+
+  /* Font family - Inter from Google Fonts */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Animation timing functions - control HOW animations feel */
+  --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- RESET & BASE STYLES ---------- */
+/* The * selector targets EVERY element on the page.
+   Reset removes default browser styling so we start fresh. */
+*, *::before, *::after {
+  margin: 0;           /* Remove default margins */
+  padding: 0;          /* Remove default padding */
+  box-sizing: border-box;  /* Makes width/height include padding and border */
+}
+
+/* box-sizing: border-box is SUPER important!
+   Without it: width: 100px + padding: 20px = 140px total
+   With it: width: 100px includes the padding, still 100px total */
+
+html {
+  scroll-behavior: smooth;  /* Smooth scrolling when clicking anchor links */
+  font-size: 16px;          /* Base font size - 1rem = 16px */
+}
+
+/* The body is the main container for everything visible */
+body {
+  font-family: var(--font-primary);  /* Use our Inter font */
+  background-color: var(--color-black);  /* Dark background */
+  color: var(--color-light);         /* Light text */
+  line-height: 1.6;                  /* Space between lines of text */
+  overflow-x: hidden;                /* Prevent horizontal scrolling */
+  -webkit-font-smoothing: antialiased;  /* Makes text look sharper on Mac */
+  -moz-osx-font-smoothing: grayscale;   /* Makes text look sharper on Firefox Mac */
+}
+
+/* ---------- UTILITY CLASSES ---------- */
+/* These are reusable classes that many components can use */
+
+/* Section label - the small uppercase text above headings */
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;        /* 12px */
+  font-weight: 500;
+  letter-spacing: 0.2em;     /* Space between letters */
+  text-transform: uppercase; /* ALL CAPS */
+  color: var(--color-grey);
+  margin-bottom: 1.5rem;
+}
+
+/* Section headline - the big heading text */
+.section-headline {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);  /* Responsive font size */
+  font-weight: 300;          /* Light weight */
+  letter-spacing: -0.02em;   /* Slightly tighter letter spacing */
+  margin-bottom: 3rem;
+  color: var(--color-light);
+}
+
+/* ---------- BUTTON STYLES ---------- */
+/* Base button styles that all buttons share */
+.btn {
+  display: inline-flex;      /* Flexbox for centering content */
+  align-items: center;       /* Vertically center */
+  justify-content: center;   /* Horizontally center */
+  padding: 1rem 2rem;        /* Internal spacing */
+  font-size: 0.875rem;       /* 14px */
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s var(--transition-smooth);  /* Smooth hover effect */
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: var(--color-light);
+  font-family: var(--font-primary);
+}
+
+/* Outline button - transparent with border */
+.btn-outline {
+  border: 1px solid rgba(240, 240, 240, 0.3);
+}
+
+.btn-outline:hover {
+  background: var(--color-light);
+  color: var(--color-black);
+  border-color: var(--color-light);
+}
+
+/* Primary button - filled light background */
+.btn-primary {
+  background: var(--color-light);
+  color: var(--color-black);
+}
+
+.btn-primary:hover {
+  background: var(--color-white);
+  transform: translateY(-2px);  /* Slight lift on hover */
+}
+
+/* Light button - white background */
+.btn-light {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+.btn-light:hover {
+  background: var(--color-light);
+}
+
+/* ---------- SCROLLBAR STYLING ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-charcoal);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-grey);
+}
+
+/* Text selection color */
+::selection {
+  background: var(--color-white);
+  color: var(--color-black);
+}
+
+/* ---------- RESPONSIVE FONT SIZE UTILITY ---------- */
+/* clamp() is a CSS function that sets a responsive value
+   clamp(MINIMUM, PREFERRED, MAXIMUM)
+   This means: never smaller than 2.5rem, prefer 6vw, never bigger than 4.5rem */
+
+/* ---------- REDUCED MOTION ---------- */
+/* Respect users who prefer less animation (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,96 @@
+/* ============================================================
+   Collections.css - STYLES FOR COLLECTIONS SECTION
+   ============================================================ */
+
+.collections {
+  padding: 10rem 3rem;
+  background: var(--color-charcoal);
+  /* Minimum height ensures enough scroll space for the stacking animation */
+  min-height: 300vh;  /* 3x the viewport height for scroll space */
+}
+
+.collections-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Stack container - cards are positioned absolutely and stack */
+.collections-stack {
+  position: relative;
+  height: 500px;
+}
+
+/* Each card is positioned absolutely so they stack on top of each other */
+.collection-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;  /* Two equal columns */
+  gap: 3rem;
+  background: var(--color-black);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.collection-image img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+
+.collection-info {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.collection-year {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-grey);
+  margin-bottom: 1rem;
+}
+
+.collection-title {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 400;
+  color: var(--color-light);
+  margin-bottom: 1rem;
+}
+
+.collection-description {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--color-grey);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .collection-card {
+    grid-template-columns: 1fr;  /* Stack vertically on tablets */
+  }
+
+  .collection-image img {
+    aspect-ratio: 16/9;
+  }
+}
+
+@media (max-width: 768px) {
+  .collections {
+    padding: 6rem 1.5rem;
+    min-height: 200vh;
+  }
+
+  .collection-info {
+    padding: 2rem;
+  }
+}

@@ -1,0 +1,87 @@
+/* ============================================================
+   Testimonials.css - STYLES FOR TESTIMONIALS SECTION
+   ============================================================ */
+
+.testimonials {
+  padding: 10rem 3rem;
+  background: var(--color-black);
+}
+
+.testimonials-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.testimonial-quote {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+/* Quote mark using a large Unicode quote character */
+.quote-icon {
+  font-size: 80px;
+  line-height: 1;
+  color: var(--color-charcoal);
+  margin-bottom: 1rem;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  opacity: 0.5;
+}
+
+.quote-text {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 300;
+  color: var(--color-light);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* Author section */
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.author-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;  /* Circle shape */
+  object-fit: cover;
+  border: 2px solid rgba(240, 240, 240, 0.1);
+}
+
+.author-info {
+  text-align: left;
+}
+
+.author-name {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-light);
+  margin-bottom: 0.25rem;
+}
+
+.author-title {
+  font-size: 0.875rem;
+  color: var(--color-grey);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .testimonials {
+    padding: 6rem 1.5rem;
+  }
+
+  .testimonial-author {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .author-info {
+    text-align: center;
+  }
+}

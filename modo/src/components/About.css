@@ -1,0 +1,152 @@
+
+   /*About.css - STYLES FOR THE ABOUT SECTION*/
+ 
+
+.about {
+  padding: 10rem 3rem;
+  background: var(--color-charcoal);
+}
+
+.about-content {
+  max-width: 1400px;
+  margin: 0 auto;  /* Center the content */
+}
+
+.about-headline {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  color: var(--color-light);
+}
+
+.about-description {
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: var(--color-grey);
+  max-width: 800px;
+  line-height: 1.8;
+  margin-bottom: 4rem;
+}
+
+/* Gallery grid - 3 columns */
+.about-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+/* Each column is a vertical stack of images */
+.gallery-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Image container with hover effect */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 3/4;  /* Portrait ratio */
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Scale up image on hover */
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+/* Label overlay on images */
+.gallery-label {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-light);
+  background: rgba(5, 5, 5, 0.7);
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+}
+
+.about-bottom-text {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--color-grey);
+  max-width: 700px;
+  line-height: 1.8;
+  margin-bottom: 4rem;
+}
+
+/* Statistics grid */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-top: 4rem;
+  border-top: 1px solid rgba(240, 240, 240, 0.1);
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: var(--color-light);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-grey);
+}
+
+/*RESPONSIVE*/
+@media (max-width: 1024px) {
+  .about-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-column:nth-child(3) {
+    display: none;  /* Hide third column on tablets */
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 6rem 1.5rem;
+  }
+
+  .about-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-column {
+    margin-top: 0 !important;  /* Remove offsets on mobile */
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
